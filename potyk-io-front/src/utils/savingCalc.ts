@@ -23,7 +23,7 @@ function daySavingAmount(day: RemainderDay): number {
   return day.eod_remainder;
 }
 
-/** Остатки/долги с даты последнего сейфа включительно (до today).
+/** Остатки/долги после даты последнего сейфа (до today), сам день сейфа не учитывается.
  * В сумму и округление идут только положительные остатки; долги только в разбивке. */
 export function calcSavingFromRemainders(
   days: readonly RemainderDay[],
@@ -36,9 +36,9 @@ export function calcSavingFromRemainders(
     }
   }
 
-  // Дата последнего сейфа включительно: если сейф был 21.11 — остаток/долг 21.11 тоже в разбивке.
+  // День последнего сейфа не учитываем: если сейф был 16.12 — считаем с 17.12.
   const parts = days
-    .filter((d) => d.date < today && (lastSavingDate == null || d.date >= lastSavingDate))
+    .filter((d) => d.date < today && (lastSavingDate == null || d.date > lastSavingDate))
     .map((d) => ({
       date: d.date,
       available: d.start_available,
